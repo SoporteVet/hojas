@@ -111,7 +111,7 @@
                 <div class="signature-buttons"><button type="button" onclick="clearSignature('surgSigPad')">Limpiar</button></div>
             </div>
         </div>
-        <div class="pdf-button-container"><button class="pdf-button" onclick="generatePDF()">Generar PDF</button></div>
+        <div class="pdf-button-container"><button class="pdf-button" onclick="generatePDF()">Enviar a la clínica</button></div>
     </div>
 
     <!-- PÁGINA 3 - OBSERVACIONES/PADECIMIENTOS PREVIOS -->
@@ -287,6 +287,7 @@
         });
         function clearSignature(id){window.signaturePads[id].clear();}
         async function generatePDF(){
+            if (!validarEnvioAClinica()) return;
             const ownerName = document.getElementById('ownerName').value;
             const petName = document.getElementById('petName').value;
             if (!ownerName || !petName) {
@@ -385,7 +386,7 @@
                     ownerLastName = parts.length > 2 ? parts[parts.length - 1] : parts[1];
                 }
                 
-                pdf.save(`Consentimiento_Cirugia_${petName}_${ownerLastName}.pdf`);
+                enviarAClinica(pdf, { tipo: 'cirugia', titulo: 'Consentimiento cirugía', archivo: `Consentimiento_Cirugia_${petName}_${ownerLastName}.pdf` });
             } catch (err) {
                 console.error('Error generando PDF:', err);
                 alert('Hubo un problema al generar el PDF.');
@@ -407,5 +408,6 @@
         }
     </script>
     <script src="modules/consentimientos/js/autorizacion-retiro-tercero.js"></script>
+    <script src="modules/consentimientos/js/enviar-a-clinica.js"></script>
 </body>
 </html>

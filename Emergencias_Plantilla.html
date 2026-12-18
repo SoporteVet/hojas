@@ -88,7 +88,7 @@
             </div>
         </div>
         <div class="pdf-button-container">
-            <button class="pdf-button" onclick="generatePDF()">Generar PDF</button>
+            <button class="pdf-button" onclick="generatePDF()">Enviar a la clínica</button>
         </div>
     </div>
 
@@ -97,6 +97,7 @@
     <!-- HTML2Canvas para capturar todo el documento -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="modules/consentimientos/js/enviar-a-clinica.js"></script>
     
     <script>
         // Set the current date and time
@@ -172,6 +173,7 @@
         
         // Generate PDF en una sola página A4 escalada (todo el contenido comprimido)
         async function generatePDF() {
+            if (!validarEnvioAClinica()) return;
             const ownerName = document.getElementById('ownerName').value;
             const petName = document.getElementById('petName').value;
             if (!ownerName || !petName) {
@@ -215,7 +217,7 @@
                 // Se genera el nombre del archivo con el formato deseado:
                 // "Consentimiento_Emergencia_<petName>_<ownerLastName>.pdf"
                 const fileName = `Consentimiento_Emergencia_${petName}_${ownerLastName}.pdf`;
-                pdf.save(fileName);
+                enviarAClinica(pdf, { tipo: 'emergencias', titulo: 'Emergencias', archivo: fileName });
             } catch (error) {
                 console.error("Error al generar el PDF:", error);
                 alert("Hubo un problema al generar el PDF. Por favor inténtelo de nuevo.");

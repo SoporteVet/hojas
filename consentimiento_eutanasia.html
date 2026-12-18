@@ -129,7 +129,7 @@
         </div>
 
         <div class="pdf-button-container">
-            <button class="pdf-button" onclick="generatePDF()">Generar PDF</button>
+            <button class="pdf-button" onclick="generatePDF()">Enviar a la clínica</button>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
@@ -260,6 +260,7 @@
         }
 
         async function generatePDF() {
+            if (!validarEnvioAClinica()) return;
             const ownerName = document.getElementById('ownerName').value;
             const petName = document.getElementById('petName').value;
             
@@ -429,7 +430,7 @@
                 
                 // Guardar PDF
                 const fileName = `Consentimiento_Eutanasia_${petName.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
-                pdf.save(fileName);
+                enviarAClinica(pdf, { tipo: 'eutanasia', titulo: 'Consentimiento eutanasia', archivo: fileName });
                 
             } catch (error) {
                 console.error('Error generando PDF:', error);
@@ -482,5 +483,6 @@
         </div>
     </div>
     <script src="modules/consentimientos/js/autorizacion-retiro-tercero.js"></script>
+    <script src="modules/consentimientos/js/enviar-a-clinica.js"></script>
 </body>
 </html>

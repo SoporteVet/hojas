@@ -9,6 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="modules/consentimientos/js/enviar-a-clinica.js"></script>
     <link rel="stylesheet" href="modules/consentimientos/css/consentimiento-documento.css">
 </head>
 <body>
@@ -146,7 +147,7 @@
                 <div class="signature-buttons"><button type="button" onclick="clearSignature('internSigPad')">Limpiar</button></div>
             </div>
         </div>
-        <div class="pdf-button-container"><button class="pdf-button" onclick="generatePDF()">Generar PDF</button></div>
+        <div class="pdf-button-container"><button class="pdf-button" onclick="generatePDF()">Enviar a la clínica</button></div>
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', ()=>{
@@ -199,6 +200,7 @@
         });
         function clearSignature(id){window.signaturePads[id].clear();}
         async function generatePDF(){
+            if (!validarEnvioAClinica()) return;
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF('p','mm','a4');
             
@@ -243,7 +245,7 @@
                 const parts = ownerName.trim().split(' ');
                 ownerLastName = parts.length > 2 ? parts[parts.length - 1] : parts[1];
             }
-            pdf.save(`Internamiento_${petName}_${ownerLastName}.pdf`);
+            enviarAClinica(pdf, { tipo: 'internamiento', titulo: 'Internamiento', archivo: `Internamiento_${petName}_${ownerLastName}.pdf` });
         }
     </script>
 </body>

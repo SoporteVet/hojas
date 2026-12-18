@@ -423,6 +423,86 @@ button[type="button"] {
     transform: translateY(0);
 }
 
+.pdf-button:disabled,
+.pdf-button:disabled:hover {
+    background: var(--doc-celeste);
+    opacity: 0.75;
+    cursor: progress;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Envío del consentimiento firmado a la clínica (enviar-a-clinica.js) */
+.envio-clinica-mensaje {
+    margin: 12px auto 0;
+    max-width: 52ch;
+    text-align: center;
+    color: #b42318;
+    font-weight: 600;
+}
+
+.envio-clinica-confirmacion {
+    max-width: 520px;
+    margin: 10vh auto 0;
+    padding: 40px 32px 36px;
+    text-align: center;
+    background: var(--doc-surface);
+    border: 1px solid var(--doc-border);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(26, 35, 50, 0.08);
+}
+
+.envio-clinica-confirmacion__logo {
+    width: 56px;
+    height: auto;
+}
+
+.envio-clinica-confirmacion__icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 20px auto 16px;
+    border-radius: 50%;
+    background: var(--doc-brand-light);
+    color: var(--doc-brand);
+}
+
+.envio-clinica-confirmacion h1 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    color: var(--doc-text);
+    outline: none;
+}
+
+.envio-clinica-confirmacion p {
+    margin: 0 0 28px;
+    text-align: center;
+    color: var(--doc-text-muted);
+}
+
+.envio-clinica-confirmacion p strong {
+    color: var(--doc-text);
+}
+
+.envio-clinica-confirmacion__acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.envio-clinica-confirmacion__volver {
+    color: var(--doc-brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.envio-clinica-confirmacion__volver:hover {
+    text-decoration: underline;
+}
+
 .page-break {
     page-break-before: always;
 }
