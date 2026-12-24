@@ -97,6 +97,7 @@
     <!-- HTML2Canvas para capturar todo el documento -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="modules/consentimientos/js/pdf-paginado.js"></script>
     <script src="modules/consentimientos/js/enviar-a-clinica.js"></script>
     
     <script>
@@ -197,23 +198,9 @@
 
             try {
                 // Aumentamos la escala a 2.0 y la calidad JPEG a 0.9 para mayor definición
-                const canvas = await html2canvas(container, {
-                    scale: 2.0,
-                    useCORS: true,
-                    backgroundColor: '#ffffff'
-                });
-                const imgData = canvas.toDataURL('image/jpeg', 0.9);
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF('portrait', 'mm', 'a4');
-                const pageWidth = pdf.internal.pageSize.getWidth();
-                const pageHeight = pdf.internal.pageSize.getHeight();
-                const scaleFactor = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
-                const imgWidth = canvas.width * scaleFactor;
-                const imgHeight = canvas.height * scaleFactor;
-                const marginX = (pageWidth - imgWidth) / 2;
-                const marginY = (pageHeight - imgHeight) / 2;
-
-                pdf.addImage(imgData, 'JPEG', marginX, marginY, imgWidth, imgHeight);
+                await window.agregarElementoAPdf(pdf, container, { scale: 2.0, calidad: 0.9, centrar: true });
                 // Se genera el nombre del archivo con el formato deseado:
                 // "Consentimiento_Emergencia_<petName>_<ownerLastName>.pdf"
                 const fileName = `Consentimiento_Emergencia_${petName}_${ownerLastName}.pdf`;

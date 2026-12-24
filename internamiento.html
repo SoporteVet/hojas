@@ -9,6 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="modules/consentimientos/js/pdf-paginado.js"></script>
     <script src="modules/consentimientos/js/enviar-a-clinica.js"></script>
     <link rel="stylesheet" href="modules/consentimientos/css/consentimiento-documento.css">
 </head>
@@ -216,22 +217,9 @@
             
             // Página 1
             const page1 = document.getElementById('internPage1');
-            const canvas1 = await html2canvas(page1,{scale:1.5,useCORS:true,backgroundColor:'#fff'});
-            const img1 = canvas1.toDataURL('image/jpeg',0.7);
-            const imgW = 140, pgH = 297;
-            const imgH1 = (canvas1.height * imgW)/canvas1.width;
-            const x = (pdf.internal.pageSize.getWidth() - imgW)/2;
-            const y1 = (pgH - imgH1)/2;
-            pdf.addImage(img1,'JPEG',x,y1,imgW,imgH1);
-            
-            // Página 2
+            await window.agregarElementoAPdf(pdf, document.getElementById('internPage1'), { scale: 1.5, anchoMm: 140, calidad: 0.7, centrar: true });
             pdf.addPage();
-            const page2 = document.getElementById('internPage2');
-            const canvas2 = await html2canvas(page2,{scale:1.5,useCORS:true,backgroundColor:'#fff'});
-            const img2 = canvas2.toDataURL('image/jpeg',0.7);
-            const imgH2 = (canvas2.height * imgW)/canvas2.width;
-            const y2 = (pgH - imgH2)/2;
-            pdf.addImage(img2,'JPEG',x,y2,imgW,imgH2);
+            await window.agregarElementoAPdf(pdf, document.getElementById('internPage2'), { scale: 1.5, anchoMm: 140, calidad: 0.7, centrar: true });
             
             // Restaurar elementos ocultos
             banner.style.display = originalBannerDisplay;

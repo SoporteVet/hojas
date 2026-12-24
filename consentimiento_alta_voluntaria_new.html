@@ -181,6 +181,7 @@
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="modules/consentimientos/js/pdf-paginado.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Autocompletado desde URL
@@ -296,33 +297,13 @@
 
                 // Página 1
                 const page1 = document.getElementById('altaPage1');
-                const canvas1 = await html2canvas(page1, {
-                    scale: 1.5,
-                    useCORS: true,
-                    backgroundColor: '#fff',
-                    width: page1.scrollWidth,
-                    height: page1.scrollHeight
-                });
-
-                const img1 = canvas1.toDataURL('image/jpeg', 0.8);
                 const imgW = 190;
-                const imgH1 = (canvas1.height * imgW) / canvas1.width;
-                pdf.addImage(img1, 'JPEG', 10, 10, imgW, imgH1);
+await window.agregarElementoAPdf(pdf, page1, { scale: 1.5, calidad: 0.8 });
 
                 // Página 2
                 pdf.addPage();
                 const page2 = document.getElementById('altaPage2');
-                const canvas2 = await html2canvas(page2, {
-                    scale: 1.5,
-                    useCORS: true,
-                    backgroundColor: '#fff',
-                    width: page2.scrollWidth,
-                    height: page2.scrollHeight
-                });
-
-                const img2 = canvas2.toDataURL('image/jpeg', 0.8);
-                const imgH2 = (canvas2.height * imgW) / canvas2.width;
-                pdf.addImage(img2, 'JPEG', 10, 10, imgW, imgH2);
+                await window.agregarElementoAPdf(pdf, page2, { scale: 1.5, calidad: 0.8 });
 
                 if (typeof appendAutorizacionRetiroTerceroToJsPdf === 'function') {
                     try {

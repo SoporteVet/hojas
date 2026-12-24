@@ -9,6 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="modules/consentimientos/js/pdf-paginado.js"></script>
     
     <!-- Script para verificar carga de librerías -->
     <script>
@@ -508,34 +509,7 @@
             const containers = document.querySelectorAll('.container');
             
             for (let i = 0; i < containers.length; i++) {
-                const cont = containers[i];
-                const canvas = await html2canvas(cont, {
-                    scale: 1.3,  // reducido para menor tamaño de archivo
-                    useCORS: true,
-                    logging: false,
-                    allowTaint: true,
-                    backgroundColor: '#ffffff'
-                });
-                
-                const imgData = canvas.toDataURL('image/jpeg', 0.8);  // JPEG con 80% calidad - buen equilibrio
-                const imgWidth = 190;  // ancho óptimo para A4
-                const pageHeight = 297;  // altura A4 en mm
-                const imgHeight = (canvas.height * imgWidth) / canvas.width;
-                const pageWidth = pdf.internal.pageSize.getWidth();
-                const x = (pageWidth - imgWidth) / 2;
-                
-                // Posicionamiento mejorado
-                let y = 10;  // margen superior consistente
-                if (imgHeight > pageHeight - 20) {
-                    // Si la imagen es muy alta, ajustar para que quepa
-                    const maxHeight = pageHeight - 20;
-                    const adjustedWidth = (canvas.width * maxHeight) / canvas.height;
-                    y = 10;
-                    pdf.addImage(imgData, 'JPEG', (pageWidth - adjustedWidth) / 2, y, adjustedWidth, maxHeight);
-                } else {
-                    pdf.addImage(imgData, 'JPEG', x, y, imgWidth, imgHeight);
-                }
-                
+                await window.agregarElementoAPdf(pdf, containers[i], { scale: 1.3, calidad: 0.8, captura: { allowTaint: true } });
                 if (i < containers.length - 1) pdf.addPage();
             }
             

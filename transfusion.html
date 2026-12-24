@@ -9,6 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="modules/consentimientos/js/pdf-paginado.js"></script>
     <script src="modules/consentimientos/js/enviar-a-clinica.js"></script>
     <link rel="stylesheet" href="modules/consentimientos/css/consentimiento-documento.css">
 </head>
@@ -134,13 +135,7 @@
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF('p','mm','a4');
             const cont = document.getElementById('transfusionContent');
-            const canvas = await html2canvas(cont, { scale:1.5, useCORS:true, backgroundColor:'#fff' });
-            const img = canvas.toDataURL('image/jpeg', 0.7);
-            const imgWidth = 140, pageHeight = 297;
-            const imgHeight = (canvas.height * imgWidth) / canvas.width;
-            const x = (pdf.internal.pageSize.getWidth() - imgWidth)/2;
-            const y = (pageHeight - imgHeight)/2;
-            pdf.addImage(img,'JPEG',x,y,imgWidth,imgHeight);
+            await window.agregarElementoAPdf(pdf, cont, { scale: 1.5, anchoMm: 140, calidad: 0.7, centrar: true });
             enviarAClinica(pdf, { tipo: 'transfusion', titulo: 'Transfusión', archivo: `Transfusion_${petName}_${ownerLastName}.pdf` });
         }
     </script>
