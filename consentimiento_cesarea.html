@@ -327,6 +327,15 @@ await window.agregarElementoAPdf(pdf, page1, { scale: 1.5, calidad: 0.8 });
                 pdf.addPage();
                 const page2 = document.getElementById('cesareaPage2');
                 await window.agregarElementoAPdf(pdf, page2, { scale: 1.5, calidad: 0.8 });
+
+                if (typeof appendAutorizacionRetiroTerceroToJsPdf === 'function') {
+                    try {
+                        await appendAutorizacionRetiroTerceroToJsPdf(pdf, { imgW });
+                    } catch (e) {
+                        if (e && e.message === 'autorizacion_retiro_invalid') return;
+                        throw e;
+                    }
+                }
                 
                 // Página 3 - Observaciones
                 pdf.addPage();
