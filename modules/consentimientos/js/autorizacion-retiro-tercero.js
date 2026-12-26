@@ -230,7 +230,7 @@
     window.appendAutorizacionRetiroTerceroToJsPdf = async function (pdf, options) {
         const chk = document.getElementById('chkAutorizacionRetiroTercero');
         const page = document.getElementById('autorizacionRetiroTerceroPage');
-        if (!chk || !chk.checked || !page || typeof html2canvas !== 'function') return;
+        if (!chk || !chk.checked || !page || typeof window.agregarElementoAPdf !== 'function') return;
 
         const primaryId = window.__autorizacionRetiroPrimaryPadId;
         if (!validateAutorizacionRetiroTercero(primaryId)) {
@@ -242,16 +242,7 @@
         page.style.display = '';
 
         pdf.addPage();
-        const canvas = await html2canvas(page, {
-            scale: 1.5,
-            useCORS: true,
-            backgroundColor: '#fff',
-            width: page.scrollWidth,
-            height: page.scrollHeight
-        });
-        const img = canvas.toDataURL('image/jpeg', 0.8);
-        const imgH = (canvas.height * imgW) / canvas.width;
-        pdf.addImage(img, 'JPEG', 10, 10, imgW, imgH);
+        await window.agregarElementoAPdf(pdf, page, { scale: 1.5, calidad: 0.8, anchoMm: imgW });
     };
 
     function patchGenerateAndUploadPDF() {
