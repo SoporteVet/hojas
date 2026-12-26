@@ -581,6 +581,23 @@ button[type="button"] {
     display: none !important;
 }
 
+/* Captura PDF: ancho fijo de hoja (también si el cliente firma desde el celular) */
+body.pdf-generation {
+    padding: 0;
+    background: #fff !important;
+    min-width: 1024px;
+}
+
+body.pdf-generation .container {
+    width: 748px;
+    max-width: 748px;
+    margin: 0;
+    padding: 28px 32px;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0;
+}
+
 @media print {
     body {
         background: #fff !important;

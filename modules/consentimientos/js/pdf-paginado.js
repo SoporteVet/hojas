@@ -78,7 +78,12 @@
                 doc.documentElement.style.setProperty('text-size-adjust', '100%');
                 doc.body.classList.add('pdf-generation');
                 conservarProporcionFirmas(clon, medidasFirmas);
+                if (clon.classList.contains('container')) {
+                    clon.style.width = '748px';
+                    clon.style.maxWidth = '748px';
+                }
                 anchoClon = clon.getBoundingClientRect().width;
+                if (!anchoClon || anchoClon < 200) anchoClon = 748;
                 cortesClon = cortesSeguros(clon);
             }
         }));

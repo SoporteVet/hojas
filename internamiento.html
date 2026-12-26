@@ -217,9 +217,9 @@
             
             // Página 1
             const page1 = document.getElementById('internPage1');
-            await window.agregarElementoAPdf(pdf, document.getElementById('internPage1'), { scale: 1.5, anchoMm: 140, calidad: 0.7, centrar: true });
+            await window.agregarElementoAPdf(pdf, document.getElementById('internPage1'), { scale: 1.5, calidad: 0.8 });
             pdf.addPage();
-            await window.agregarElementoAPdf(pdf, document.getElementById('internPage2'), { scale: 1.5, anchoMm: 140, calidad: 0.7, centrar: true });
+            await window.agregarElementoAPdf(pdf, document.getElementById('internPage2'), { scale: 1.5, calidad: 0.8 });
             
             // Restaurar elementos ocultos
             banner.style.display = originalBannerDisplay;
